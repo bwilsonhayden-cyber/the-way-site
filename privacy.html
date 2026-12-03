@@ -14,8 +14,11 @@
 <li><b>Your conversations:</b> the messages you type and the words you speak to the coach (turned into text), plus the coach's replies.</li>
 <li><b>What the coach remembers:</b> short notes about your life, the commitments you make, and summaries of past conversations. You can see, edit and delete these in the app under "About me" and "Commitments."</li>
 <li><b>Settings and usage:</b> your follow-up time, time zone, a push notification token, and how many voice minutes you've used.</li>
+<li><b>Your calendar (only if you connect it):</b> the titles and times of events from two days ago to a week ahead, copied from your phone's calendar so the coach can ask how things went. Nothing else from your calendar is read. Turn it off in "About me" and the copied events are deleted.</li>
 </ul>
 <p>We do not store recordings of your voice. Each recording is sent to our speech provider to be turned into text, and only the text is saved. We do not use advertising trackers, and we do not collect your location or contacts.</p>
+<p><b>Off the record:</b> if you turn on "Off the record" in a conversation, that conversation is never summarized or added to what the coach remembers, and it is deleted from our database when you leave it.</p>
+<p><b>Notifications:</b> follow-up notifications only say that your coach checked in. They never show what you talked about or committed to.</p>
 
 <h2>How we use it</h2>
 <p>Only to run the coach: to answer you, to remember your story from one conversation to the next, to follow up on what you said you'd do, and to keep the service working and safe. If a message suggests you may be in danger, the coach is designed to respond with crisis resources.</p>
@@ -23,15 +26,17 @@
 <h2>Who processes it for us</h2>
 <p>We use a small number of service providers to run The Way. They process your data only to provide their service to us:</p>
 <ul>
-<li><b>Supabase</b> (database, sign-in and server hosting) stores your account and conversations.</li>
-<li><b>Anthropic</b> (Claude AI models) generates the coach's replies and conversation notes.</li>
-<li><b>ElevenLabs</b> turns your speech into text and the coach's replies into speech.</li>
-<li><b>Expo</b> and <b>Apple</b> deliver push notifications.</li>
+<li><b>Supabase</b> (database, sign-in and server hosting) stores everything listed above.</li>
+<li><b>Anthropic</b> (Claude AI models) receives each message along with what the coach knows about you (your profile, memories, commitments, recent conversation summaries and, if connected, upcoming calendar events) to write the coach's replies and conversation notes.</li>
+<li><b>ElevenLabs</b> receives your voice recordings to turn them into text, and the coach's replies to turn them into speech.</li>
+<li><b>Expo</b> and <b>Apple</b> receive your device's push token and the notification text to deliver push notifications.</li>
+<li><b>Apple</b> handles Sign in with Apple. You can choose to hide your email.</li>
+<li><b>Stripe</b> processes subscription payments if you subscribe. Your card details go to Stripe, not to us.</li>
 </ul>
 <p>We do not sell or rent your data, and we do not share it with advertisers, your church, or anyone else. We would disclose information only if the law requires it.</p>
 
 <h2>Keeping it and deleting it</h2>
-<p>We keep your data while your account is open. You can delete any single memory or commitment in the app. You can delete your whole account in <b>Settings → Delete my account</b>, which permanently removes your profile, conversations, memories and commitments from our database.</p>
+<p>We keep your data while your account is open. You can delete any single memory or commitment in the app. You can delete your whole account in <b>Settings → Delete my account</b>, which permanently removes your profile, conversations, memories, commitments and copied calendar events from our database.</p>
 
 <h2>Security</h2>
 <p>Your data is encrypted in transit, and each person's records are walled off so only you (and the coach acting for you) can read them. No system is perfectly secure, so please don't share passwords or financial account numbers with the coach.</p>
