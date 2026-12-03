@@ -17,7 +17,12 @@
 <li><b>Your daily practice:</b> the intention you set for the day, the days you showed up (read a teaching, prayed, journaled or talked with your coach), the teachings you save, and your church's name and website if you add them.</li>
 <li><b>Your Bible notes:</b> the bookmarks, highlights and notes you make in the Bible, backed up so they come back on a new phone.</li>
 <li><b>Settings and usage:</b> your follow-up time, time zone, a push notification token, and how many voice minutes you've used.</li>
-<li><b>Your calendar (only if you connect it):</b> the titles and times of events from two days ago to a week ahead, copied from your phone's calendar so the coach can ask how things went. Nothing else from your calendar is read. Turn it off in "What Coach knows about you" and the copied events are deleted.</li>
+<li><b>Your calendar (only if you connect it):</b> calendar is off until you choose to connect it, and the app explains what it copies before your iPhone asks for permission. When connected, SUMMIT copies the title, date and time of events from the past 7 days and the next 14 days, from every calendar on your iPhone, and refreshes the copy every few hours while you use the app. We do not copy event locations, notes or invitees. The copies are stored on our server so Coach can understand your schedule and follow up on what matters to you.
+<ul>
+<li><b>Disconnect anytime</b> in "What Coach knows about you": the copied events are deleted from our server right away.</li>
+<li><b>If you turn off calendar access in iPhone Settings</b>, the copied events are deleted the next time you open SUMMIT. If you don't open the app, any copy that hasn't been refreshed for 72 hours is deleted automatically.</li>
+<li>Deleting your account deletes them too.</li>
+</ul></li>
 </ul>
 <p><b>Your journal and prayers are private by default.</b> The first time you save a journal entry, and the first time you save a prayer, the app asks whether the coach may see them so it can follow up. If you say no, the coach never sees them. If you say yes, the coach can read your recent journal entries and your prayers. You can change either answer at any time in Your Summit, and the change takes effect on the coach's next reply. A deleted entry or prayer is gone, and the coach can no longer see it.</p>
 <p><b>Voice:</b> when you talk with your coach, your iPhone turns your speech into text using Apple's speech recognition, and the coach's reply is read aloud by your iPhone's built-in voice. We never receive or store recordings of your voice. Only the text of what you said is sent to us and saved, the same as a typed message. We do not use advertising trackers, and we do not collect your location or contacts.</p>
@@ -31,7 +36,7 @@
 <p>We use a small number of service providers to run SUMMIT. They process your data only to provide their service to us:</p>
 <ul>
 <li><b>Supabase</b> (database, sign-in and server hosting) stores everything listed above.</li>
-<li><b>Anthropic</b> (Claude AI models) receives each message along with what the coach knows about you (your profile, memories, commitments, recent conversation summaries, today's intention, your journal entries and prayers if you've said the coach may see them, and, if connected, upcoming calendar events) to write the coach's replies and conversation notes.</li>
+<li><b>Anthropic</b> (Claude AI models) receives each message along with what the coach knows about you (your profile, memories, commitments, recent conversation summaries, today's intention, your journal entries and prayers if you've said the coach may see them, and, if you connected your calendar, the titles and times of your events from the past week and next two weeks) to write the coach's replies and conversation notes.</li>
 <li><b>Apple</b> provides the speech recognition on your iPhone. Depending on your phone, Apple may process your speech on the device or on its servers, under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</li>
 <li><b>ElevenLabs</b> created the recorded audio for some Daily Teachings from the published teaching text. It does not receive any of your data.</li>
 <li><b>Expo</b> and <b>Apple</b> receive your device's push token and the notification text to deliver push notifications.</li>
