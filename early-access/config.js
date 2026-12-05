@@ -7,5 +7,5 @@
 //     testflightUrl: "https://testflight.apple.com/join/XXXXXXXX",
 //   Only links that start with https://testflight.apple.com/join/ are accepted.
 window.SUMMIT_BETA = {
-  testflightUrl: "",
+  testflightUrl: "https://testflight.apple.com/join/XGvce4zq",
 };
