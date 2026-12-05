@@ -44,7 +44,7 @@ section + section:not(.band) { position: relative; }
 section + section:not(.band)::before { content: ""; position: absolute; top: 0; left: var(--pad); width: 48px; height: 1px; background: var(--copper-grad); }
 .intro { padding-top: 12px; }
 .intro::before { display: none; }
-.lede { font: 500 clamp(24px, 6.6vw, 30px)/1.3 var(--serif); margin: 0 0 18px; color: var(--ivory); }
+.lede { font: 500 clamp(24px, 6.6vw, 30px)/1.3 var(--serif); margin: 0 0 8px; color: var(--ivory); }
 p { margin: 0 0 16px; color: var(--muted); }
 .eyebrow { font: 600 13px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--copper); margin: 0 0 14px; }
 h2 { font: 500 clamp(32px, 8.8vw, 42px)/1.08 var(--serif); margin: 0 0 22px; color: var(--ivory); text-wrap: balance; }
