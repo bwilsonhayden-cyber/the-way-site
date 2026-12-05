@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121110">
+<meta name="robots" content="noindex">
+<title>SUMMIT · Join the beta</title>
+<meta name="description" content="Scripture, devotionals, journaling, prayer and a personal Christian coach, in one place. Built for men.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SUMMIT · Become the man God created you to be">
+<meta property="og:description" content="Scripture, devotionals, journaling, prayer and a personal Christian coach, in one place. Join the beta.">
+<meta property="og:image" content="https://bwilsonhayden-cyber.github.io/the-way-site/beta/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hero.jpg" as="image">
+<link rel="icon" type="image/png" href="assets/mark.png">
+<link rel="apple-touch-icon" href="assets/mark.png">
+<link rel="stylesheet" href="beta.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero__img" role="img" aria-label="A mountain peak at sunrise above the clouds"></div>
+  <div class="hero__inner">
+    <div class="brand">
+      <img src="assets/mark.png" alt="" width="110" height="62">
+      <span class="brand__word">SUMMIT</span>
+    </div>
+    <h1>Become the man God created you to be.</h1>
+    <a class="hero__skip" href="#join">Join the beta <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
+
+<main>
+
+  <section class="intro">
+    <p class="lede">SUMMIT is an iPhone app for men who want to be more intentional about their faith and their walk with Christ.</p>
+    <p>It brings your Bible, daily devotionals, journal, prayers and a personal Christian Coach together, so the time you give to God each day adds up to something.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">What's inside</p>
+    <h2>Your faith. Your story. One place.</h2>
+    <ul class="pillars">
+      <li><span class="pillars__n">01</span><div><h3>Scripture</h3><p>Read the Bible, save verses and keep your notes alongside them.</p></div></li>
+      <li><span class="pillars__n">02</span><div><h3>Devotionals</h3><p>Short daily teachings written for men, to read or listen to.</p></div></li>
+      <li><span class="pillars__n">03</span><div><h3>Journaling</h3><p>Write, or just talk, about what's on your mind and what God is doing.</p></div></li>
+      <li><span class="pillars__n">04</span><div><h3>Prayer</h3><p>Keep the people and needs you're praying for, and mark the answers when they come.</p></div></li>
+      <li><span class="pillars__n">05</span><div><h3>Your Coach</h3><p>A personal Coach you can talk to out loud, any time, who knows your story.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="story">
+    <p class="eyebrow">From the founder</p>
+    <h2>Why I started SUMMIT</h2>
+    <p>For a long time my faith lived in separate apps. One for Scripture. One for devotionals. One for journaling. And when I started using AI to think through the hard things in my life, that was one more.</p>
+    <p>Each one helped. None of them talked to each other, and none of them really knew me.</p>
+    <p>I wanted one place where all of it works together, with a coach who understands my faith and remembers what I'm walking through. So I built it.</p>
+    <p class="signoff">Blake</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">The Coach</p>
+    <h2>More than another AI app</h2>
+    <p>Most AI apps start from zero every time and tell you what you want to hear. The SUMMIT Coach is grounded in Scripture, biblical principles and Christian teaching.</p>
+    <p>Over time it gets to know you: your story, your experiences, your struggles and your goals. It remembers what you're working through, follows up on what you said you'd do, and keeps pointing you back to Christ.</p>
+    <p class="aside">What you share stays private. You decide what the Coach can see.</p>
+  </section>
+
+  <section class="band" aria-label="Built for men">
+    <div class="band__img" role="img" aria-label="A snow-capped peak catching first light"></div>
+    <div class="band__inner">
+      <p class="eyebrow">Who it's for</p>
+      <h2>Built for men</h2>
+      <p>For men who want to become better husbands, fathers, leaders and men. Not perfect. Faithful, present and growing.</p>
+    </div>
+  </section>
+
+  <section class="join" id="join">
+    <p class="eyebrow">Early access</p>
+    <h2>Be one of the first to try SUMMIT</h2>
+    <p>I'm inviting a small group of men to use SUMMIT before anyone else. Beta testers get full access, free, for the length of the beta.</p>
+    <p>All I ask is your honest feedback. Tell me what helps, what doesn't and what's missing. You'll be shaping what SUMMIT becomes.</p>
+
+    <a class="cta" id="cta" href="#join" aria-disabled="true">Join the SUMMIT Beta</a>
+    <p class="cta__note" id="cta-note" role="status">The download link isn't live yet. I'll text you the moment it is.</p>
+    <p class="cta__how" id="cta-how" hidden>iPhone only for now. The button opens Apple's TestFlight, which installs SUMMIT in about a minute.</p>
+  </section>
+
+</main>
+
+<footer>
+  <img src="assets/mark.png" alt="" width="44" height="25">
+  <p><a href="../privacy.html">Privacy</a><span aria-hidden="true"> · </span><a href="../terms.html">Terms</a></p>
+</footer>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var url = (window.SUMMIT_BETA && window.SUMMIT_BETA.testflightUrl || "").trim();
+  var cta = document.getElementById("cta");
+  if (/^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+\/?$/.test(url)) {
+    cta.href = url;
+    cta.removeAttribute("aria-disabled");
+    document.getElementById("cta-note").hidden = true;
+    document.getElementById("cta-how").hidden = false;
+  } else {
+    cta.addEventListener("click", function (e) {
+      e.preventDefault();
+      var n = document.getElementById("cta-note");
+      n.classList.remove("pulse"); void n.offsetWidth; n.classList.add("pulse");
+    });
+  }
+})();
+</script>
+</body>
+</html>
