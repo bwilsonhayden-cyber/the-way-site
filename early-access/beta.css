@@ -33,6 +33,7 @@ a { color: var(--copper); }
 .brand img { width: 64px; height: auto; filter: drop-shadow(0 2px 10px rgba(0,0,0,.5)); }
 .brand__word { font: 600 19px/1 var(--serif); letter-spacing: .42em; margin-right: -.42em; color: var(--ivory); }
 .brand__sub { font: italic 500 17px/1 var(--serif); letter-spacing: .06em; color: var(--copper); margin-top: 2px; }
+.hero__tag { margin: 14px 0 0; font: 600 13px/1.5 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--copper); animation: rise 1.2s .3s ease-out both; }
 .hero__line { margin: 16px 0 0; font: 500 clamp(20px, 5.6vw, 26px)/1.35 var(--serif); color: #E6DECF; text-shadow: 0 1px 16px rgba(0,0,0,.5); animation: rise 1.2s .35s ease-out both; }
 .hero h1 { margin: auto 0 0; font: 500 clamp(40px, 11.5vw, 64px)/1.04 var(--serif); letter-spacing: -.01em; text-wrap: balance;
   text-shadow: 0 2px 24px rgba(0,0,0,.45); animation: rise 1.2s .2s ease-out both; }
@@ -69,7 +70,7 @@ h3 { font: 600 22px/1.2 var(--serif); margin: 0 0 4px; color: var(--ivory); lett
 .band::after { content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, #121110 0%, rgba(18,17,16,.15) 22%, rgba(18,17,16,.3) 50%, rgba(18,17,16,.9) 80%, #121110 100%); }
 .band__inner { padding: 0 var(--pad) 12px; }
-.band p:not(.eyebrow) { color: var(--ivory); font-size: 18px; }
+.band p:not(.eyebrow) { color: var(--ivory); font-size: 18px; margin-bottom: 10px; }
 
 /* ---------- Join ---------- */
 .join { padding-top: 56px; padding-bottom: 24px; }
