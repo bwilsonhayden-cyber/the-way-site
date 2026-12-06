@@ -58,6 +58,8 @@ h3 { font: 600 22px/1.2 var(--serif); margin: 0 0 4px; color: var(--ivory); lett
 .pillars li { display: flex; gap: 18px; padding: 18px 0; border-top: 1px solid rgba(243,237,225,.08); }
 .pillars li:first-child { border-top: 0; padding-top: 4px; }
 .pillars p { margin: 0; font-size: 16px; }
+.also { margin: 6px 0 28px; padding-top: 18px; border-top: 1px solid rgba(243,237,225,.08); font-size: 16px; }
+.also span { display: block; font: 600 13px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--copper); margin-bottom: 10px; }
 .pillars__n { font: italic 500 20px/1.4 var(--serif); color: var(--copper); min-width: 24px; }
 
 .story p:not(.eyebrow) { font: 500 21px/1.5 var(--serif); color: #E6DECF; }
