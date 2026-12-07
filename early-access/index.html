@@ -20,113 +20,74 @@
 <meta name="twitter:title" content="SUMMIT &amp; SELAH | A Personal Christian Coach">
 <meta name="twitter:description" content="A personal Christian Coach for men and women. Grow in faith, navigate life, and stay connected to Scripture.">
 <meta name="twitter:image" content="https://bwilsonhayden-cyber.github.io/the-way-site/early-access/assets/og-summit-selah.jpg">
-<link rel="preload" href="assets/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/hero.jpg" as="image">
 <link rel="icon" type="image/png" href="assets/mark.png">
 <link rel="apple-touch-icon" href="assets/mark.png">
-<link rel="stylesheet" href="beta.css">
+<style>
+@font-face { font-family: "Cormorant"; src: url(assets/cormorant.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url(assets/cormorant-italic.woff2) format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #1a1513; }
+body { min-height: 100svh; color: #F6EEE4; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased;
+  background: #1a1513 url(assets/choose-bg.jpg) center 30% / cover no-repeat fixed; position: relative; }
+body::before { content: ""; position: fixed; inset: 0; background: linear-gradient(180deg, rgba(20,16,14,.72) 0%, rgba(20,16,14,.35) 40%, rgba(20,16,14,.55) 100%); z-index: 0; }
+.wrap { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: calc(34px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom)); text-align: center; }
+.mark { width: 70px; height: auto; margin: 0 auto 14px; display: block; filter: drop-shadow(0 2px 10px rgba(0,0,0,.5)); }
+.word { font: 600 21px/1 "Cormorant", Georgia, serif; letter-spacing: .4em; margin-right: -.4em; }
+.rule { width: 40px; height: 1px; background: rgba(246,238,228,.6); margin: 14px auto; }
+.tag { font: 600 11px/1 -apple-system, Arial, sans-serif; letter-spacing: .32em; margin-right: -.32em; opacity: .9; }
+h1 { font: 500 clamp(36px, 10vw, 54px)/1.08 "Cormorant", Georgia, serif; margin: 22px 0 26px; text-shadow: 0 2px 20px rgba(0,0,0,.4); }
+.cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
+.card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 430px; padding: 26px 22px 26px; border-radius: 26px;
+  overflow: hidden; text-decoration: none; isolation: isolate; border: 1px solid rgba(246,222,200,.35); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+.card__img { position: absolute; inset: 0; z-index: -2; background-size: cover; }
+.card::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+.summit .card__img { background-image: url(assets/hero.jpg); background-position: center 32%; }
+.summit::after { background: linear-gradient(180deg, rgba(18,17,16,.05) 0%, rgba(18,17,16,.35) 40%, rgba(18,17,16,.92) 72%); }
+.selah .card__img { background-image: url(assets/selah-hero.jpg); background-position: center 85%; }
+.selah::after { background: linear-gradient(180deg, rgba(246,232,220,0) 0%, rgba(196,124,96,.35) 38%, rgba(168,94,68,.86) 66%, rgba(150,82,60,.94) 100%); }
+.card img, .card svg { margin-bottom: 10px; }
+.card .name { font: 600 32px/1 "Cormorant", Georgia, serif; letter-spacing: .32em; margin-right: -.32em; color: #FBF5EC; }
+.card .for { display: flex; align-items: center; gap: 12px; margin: 12px 0 14px; font: 600 12px/1 -apple-system, Arial, sans-serif; letter-spacing: .3em; color: #FBF5EC; }
+.card .for::before, .card .for::after { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .7; }
+.card .words { font: italic 500 22px/1.3 "Cormorant", Georgia, serif; color: #FBF5EC; margin: 0 0 8px; }
+.card .line { font-size: 16px; color: rgba(251,245,236,.92); margin: 0 0 20px; }
+.btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 999px; font: 700 13px/1 -apple-system, Arial, sans-serif; letter-spacing: .14em; }
+.summit .btn { color: #FFF4E8; background: linear-gradient(135deg, #D99A66 0%, #B8693A 50%, #9A5228 100%); box-shadow: 0 6px 18px rgba(154,82,40,.45); }
+.selah .btn { color: #3A2A24; background: linear-gradient(180deg, #FFF9F2, #F6E7DA); box-shadow: 0 6px 18px rgba(120,70,50,.25); }
+.note { margin: 22px auto 0; max-width: 460px; font-size: 14px; color: rgba(246,238,228,.82); }
+footer { position: relative; z-index: 1; text-align: center; padding: 0 0 28px; font-size: 13px; }
+footer a { color: rgba(246,238,228,.7); }
+</style>
 </head>
 <body>
-
-<header class="hero">
-  <div class="hero__img" role="img" aria-label="A mountain peak at sunrise above the clouds"></div>
-  <div class="hero__inner">
-    <div class="brand">
-      <img src="assets/mark.png" alt="" width="110" height="62">
-      <span class="brand__word">SUMMIT · SELAH</span>
-      <span class="brand__sub">Early Access</span>
-    </div>
-    <h1>Welcome to SUMMIT &amp; SELAH.</h1>
-    <p class="hero__line">You’re invited to be among the first to experience SUMMIT and SELAH.</p>
-    <a class="hero__skip" href="#join">Join early access <span aria-hidden="true">↓</span></a>
+<div class="wrap">
+  <img class="mark" src="assets/mark.png" alt="" width="110" height="62">
+  <div class="word">SUMMIT &amp; SELAH</div>
+  <div class="rule"></div>
+  <div class="tag">A PERSONAL CHRISTIAN COACH</div>
+  <h1>Which experience<br>is for you?</h1>
+  <div class="cards">
+    <a class="card summit" href="summit/">
+      <div class="card__img" role="img" aria-label="A mountain peak at sunrise"></div>
+      <img src="assets/mark.png" alt="" width="76" height="43">
+      <div class="name">SUMMIT</div>
+      <div class="for">FOR MEN</div>
+      <p class="words">Strength. Growth. Purpose.</p>
+      <p class="line">A personal Christian Coach for men.</p>
+      <span class="btn">CONTINUE WITH SUMMIT <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="card selah" href="selah/">
+      <div class="card__img" role="img" aria-label="Pink wildflowers in a mountain meadow at sunrise"></div>
+      <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FBF5EC" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <div class="name">SELAH</div>
+      <div class="for">FOR WOMEN</div>
+      <p class="words">Reflection. Faith. Grace. Presence.</p>
+      <p class="line">A personal Christian Coach for women.</p>
+      <span class="btn">CONTINUE WITH SELAH <span aria-hidden="true">→</span></span>
+    </a>
   </div>
-</header>
-
-<main>
-
-  <section class="intro">
-    <p class="lede">SUMMIT (for men) and SELAH (for women) is one iPhone app for anyone who wants to be more intentional about their faith and their walk with Christ.</p>
-  </section>
-
-  <section>
-    <p class="eyebrow">What's inside</p>
-    <h2>Your&nbsp;faith. Your&nbsp;story. One&nbsp;place.</h2>
-    <p class="sub">Scripture, daily devotionals, journaling, prayer, and a personal Christian Coach&nbsp;— brought together in one place to help you grow in your faith and live it out every day.</p>
-    <ul class="pillars">
-      <li><span class="pillars__n">01</span><div><h3>Scripture</h3><p>Read the Bible, save verses, and keep your notes alongside them.</p></div></li>
-      <li><span class="pillars__n">02</span><div><h3>Devotionals</h3><p>Short daily teachings, to read or listen to.</p></div></li>
-      <li><span class="pillars__n">03</span><div><h3>Journaling</h3><p>Write, or just talk, about what's on your mind and what God is doing.</p></div></li>
-      <li><span class="pillars__n">04</span><div><h3>Prayer</h3><p>Keep track of the people and needs you're praying for, and mark the answers when they come.</p></div></li>
-      <li><span class="pillars__n">05</span><div><h3>Your Coach</h3><p>A personal Christian Coach you can talk to out loud, any time, grounded in Scripture and biblical principles.</p></div></li>
-    </ul>
-    <p class="also"><span>Also inside</span> Verse of the Day, worship playlists that open in the music app you already use, a daily intention with an evening reflection, and your church one tap away.</p>
-  </section>
-
-  <section class="story">
-    <p class="eyebrow">From the founder</p>
-    <h2>Why I started SUMMIT</h2>
-    <p>For a long time my faith lived in separate apps. One for Scripture. One for devotionals. One for journaling. And when I started using AI to think through the hard things in my life, that was one more.</p>
-    <p>Each one helped. None of them talked to each other, and none of them really knew me.</p>
-    <p>I wanted one place where all of it works together, with a Coach who understands my faith and remembers what I'm walking through. So I built it.</p>
-    <p class="signoff">Blake</p>
-  </section>
-
-  <section>
-    <p class="eyebrow">The Coach</p>
-    <h2>More than another AI app</h2>
-    <p>Most AI apps start from zero every time. The Coach gets to know your story&nbsp;— your experiences, your struggles, your relationships, and what you’re working toward.</p>
-    <p>Grounded in Scripture and Christian principles, it helps you work through life’s challenges, offers perspective when you need it, remembers what matters, and follows up on the things you said you’d do.</p>
-    <p>Not just answers. A Coach that knows what you’re walking through and keeps pointing you back to Christ as you grow.</p>
-    <p class="aside">You choose whether the Coach can read your journal, and you can see and change what it remembers about you.</p>
-  </section>
-
-  <section class="band" aria-label="For men and for women">
-    <div class="band__img" role="img" aria-label="A snow-capped peak catching first light"></div>
-    <div class="band__inner">
-      <p class="eyebrow">Who it's for</p>
-      <h2>For men and for women</h2>
-      <p>SUMMIT is built for men who want to become better husbands, fathers, leaders and men. SELAH (SEE-luh) is built for women who want to grow in faith, rest in grace and live it out. Same Coach, same Scripture, each with its own look and voice.</p>
-      <p>Not perfect. Faithful, present and growing.</p>
-    </div>
-  </section>
-
-  <section class="join" id="join">
-    <p class="eyebrow">Early access</p>
-    <h2>Be one of the first to try SUMMIT &amp; SELAH</h2>
-    <p>I'm inviting a small group of men and women to try it before anyone else.</p>
-    <p>Early access is free, with full access, while we're in early access.</p>
-    <p>All I ask is your honest feedback. Tell me what helps, what doesn't, and what's missing. You'll be helping shape what SUMMIT and SELAH become.</p>
-
-    <a class="cta" id="cta" href="#join" aria-disabled="true">Join on TestFlight</a>
-    <p class="cta__note" id="cta-note" role="status">The download link isn't live yet. I'll text you the moment it is.</p>
-    <p class="cta__how" id="cta-how" hidden>iPhone only for now. The button opens Apple’s TestFlight, which installs the app in about a minute. When it opens, choose SUMMIT or SELAH.</p>
-  </section>
-
-</main>
-
-<footer>
-  <img src="assets/mark.png" alt="" width="44" height="25">
-  <p><a href="../privacy.html">Privacy</a><span aria-hidden="true"> · </span><a href="../terms.html">Terms</a></p>
-</footer>
-
-<script src="config.js"></script>
-<script>
-(function () {
-  var url = (window.SUMMIT_BETA && window.SUMMIT_BETA.testflightUrl || "").trim();
-  var cta = document.getElementById("cta");
-  if (/^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+\/?$/.test(url)) {
-    cta.href = url;
-    cta.removeAttribute("aria-disabled");
-    document.getElementById("cta-note").hidden = true;
-    document.getElementById("cta-how").hidden = false;
-  } else {
-    cta.addEventListener("click", function (e) {
-      e.preventDefault();
-      var n = document.getElementById("cta-note");
-      n.classList.remove("pulse"); void n.offsetWidth; n.classList.add("pulse");
-    });
-  }
-})();
-</script>
+</div>
+<footer><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></footer>
 </body>
 </html>
