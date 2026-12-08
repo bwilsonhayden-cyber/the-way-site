@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121110">
+<meta name="robots" content="noindex">
+<title>You're invited | SUMMIT &amp; SELAH</title>
+<meta name="description" content="Someone invited you to their private group on SUMMIT &amp; SELAH. Tap to join.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="You're invited to a private group">
+<meta property="og:site_name" content="SUMMIT &amp; SELAH">
+<meta property="og:description" content="Tap to join on SUMMIT or SELAH.">
+<meta property="og:image" content="https://bwilsonhayden-cyber.github.io/the-way-site/early-access/assets/og-summit-selah.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../early-access/assets/mark.png">
+<style>
+@font-face { font-family: "Cormorant"; src: url(../early-access/assets/cormorant.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { min-height: 100svh; background: #121110; color: #EDE6DA; font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  display: flex; align-items: center; justify-content: center; padding: 28px 22px; -webkit-font-smoothing: antialiased; }
+main { width: 100%; max-width: 420px; text-align: center; }
+h1 { font-family: Cormorant, Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.1; margin: 0 0 10px; }
+p { color: #A79F93; margin: 0 0 22px; }
+.code { font-size: 40px; font-weight: 700; letter-spacing: 9px; color: #D4B483; border: 1px solid #D4B48366; border-radius: 20px; padding: 16px 0 16px 9px; margin: 6px 0 26px; }
+.btn { display: block; text-decoration: none; border-radius: 999px; padding: 17px 20px; font-weight: 700; font-size: 18px; margin-bottom: 12px; }
+.primary { background: #D4B483; color: #121110; }
+.outline { border: 1px solid #3A3631; color: #EDE6DA; font-weight: 500; }
+.small { font-size: 14px; color: #7E776C; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>You're invited</h1>
+  <p>Someone invited you to their private group on SUMMIT or SELAH.</p>
+  <div class="code" id="code">······</div>
+  <a class="btn primary" id="open" href="theway://group/join">Join in the app</a>
+  <a class="btn outline" href="../early-access/">Don't have the app yet? Get it</a>
+  <p class="small">Already have it but the button doesn't open it? Open the app, tap Iron (or Kindred), then "Join with a code."</p>
+</main>
+<script>
+  // ?c=K7P2QX -> show the code and open the app's Join screen with it filled in.
+  var q = new URLSearchParams(location.search);
+  var c = (q.get("c") || "").replace(/[^a-z0-9]/gi, "").toUpperCase().slice(0, 8);
+  var f = (q.get("f") || "").replace(/[^a-z0-9]/gi, "").toUpperCase().slice(0, 8);
+  if (f) {
+    // Friend link: no code to show, one button that connects you in the app.
+    document.querySelector("h1").textContent = "Let's be friends";
+    document.querySelector("main p").textContent = "Someone wants to connect with you on SUMMIT or SELAH.";
+    document.getElementById("code").style.display = "none";
+    document.getElementById("open").textContent = "Connect in the app";
+    document.getElementById("open").href = "theway://friends?code=" + encodeURIComponent(f);
+    document.querySelector(".small").textContent = "Don't have the app yet? Get it, sign in, then tap this link again.";
+  } else if (c) {
+    document.getElementById("code").textContent = c;
+    document.getElementById("open").href = "theway://group/join?code=" + encodeURIComponent(c);
+  } else {
+    document.getElementById("code").style.display = "none";
+  }
+</script>
+</body>
+</html>
