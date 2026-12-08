@@ -43,8 +43,18 @@ p { color: #A79F93; margin: 0 0 22px; }
 </main>
 <script>
   // ?c=K7P2QX -> show the code and open the app's Join screen with it filled in.
-  var c = (new URLSearchParams(location.search).get("c") || "").replace(/[^a-z0-9]/gi, "").toUpperCase().slice(0, 8);
-  if (c) {
+  var q = new URLSearchParams(location.search);
+  var c = (q.get("c") || "").replace(/[^a-z0-9]/gi, "").toUpperCase().slice(0, 8);
+  var f = (q.get("f") || "").replace(/[^a-z0-9]/gi, "").toUpperCase().slice(0, 8);
+  if (f) {
+    // Friend link: no code to show, one button that connects you in the app.
+    document.querySelector("h1").textContent = "Let's be friends";
+    document.querySelector("main p").textContent = "Someone wants to connect with you on SUMMIT or SELAH.";
+    document.getElementById("code").style.display = "none";
+    document.getElementById("open").textContent = "Connect in the app";
+    document.getElementById("open").href = "theway://friends?code=" + encodeURIComponent(f);
+    document.querySelector(".small").textContent = "Don't have the app yet? Get it, sign in, then tap this link again.";
+  } else if (c) {
     document.getElementById("code").textContent = c;
     document.getElementById("open").href = "theway://group/join?code=" + encodeURIComponent(c);
   } else {
