@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Thank you</title>
+<link rel="icon" type="image/png" href="../early-access/assets/mark.png">
+<link rel="stylesheet" href="plus.css?v=1">
+<script src="config.js?v=1"></script>
+</head>
+<body>
+<main class="wrap">
+  <img class="mark" src="../early-access/assets/mark.png" alt="">
+  <div class="word" id="word">SUMMIT</div>
+  <h1 id="title">Welcome to Plus</h1>
+  <p class="lead" id="lead">Thank you. Plus is on. Go back to the app and Coach is ready for you.</p>
+  <a class="btn" id="back" href="theway://">Back to the app</a>
+  <p class="fine">A receipt is on its way to your email. You can change or cancel your plan any time from the app.</p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var brand = q.get("brand") === "selah" ? "selah" : "summit";
+  var NAME = brand === "selah" ? "SELAH" : "SUMMIT";
+  document.body.className = brand; document.documentElement.className = brand;
+  document.getElementById("word").textContent = NAME;
+  document.getElementById("back").href = window.PLUS_CONFIG.appLink;
+  document.getElementById("back").textContent = "Back to " + NAME;
+  if (q.get("m") === "1") {
+    document.title = NAME + " Plus";
+    document.getElementById("title").textContent = "All set";
+    document.getElementById("lead").textContent = "Your changes are saved.";
+    document.querySelector(".fine").hidden = true;
+  }
+})();
+</script>
+</body>
+</html>

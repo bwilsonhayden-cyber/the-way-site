@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Plus</title>
+<link rel="icon" type="image/png" href="../early-access/assets/mark.png">
+<link rel="stylesheet" href="plus.css?v=1">
+<script src="config.js?v=1"></script>
+</head>
+<body>
+<main class="wrap">
+  <img class="mark" src="../early-access/assets/mark.png" alt="">
+  <div class="word" id="word">SUMMIT</div>
+  <h1 id="title">SUMMIT Plus</h1>
+
+  <p class="msg" id="loading">One moment…</p>
+
+  <section id="expired" hidden>
+    <p class="lead">This page has timed out. Go back to the app and tap the Plus button again.</p>
+    <a class="btn" id="back1" href="theway://">Back to the app</a>
+  </section>
+
+  <section id="already" hidden>
+    <p class="lead">You already have Plus. Thank you.</p>
+    <button class="btn" id="manage">Change or cancel my plan</button>
+    <a class="btn ghost" id="back2" href="theway://">Back to the app</a>
+  </section>
+
+  <section id="offer" hidden>
+    <p class="lead">Everything you have now, plus your personal Christian Coach.</p>
+    <ul class="gets">
+      <li>Talk with Coach out loud, any time, grounded in Scripture</li>
+      <li>Coach remembers your story and follows up on what you said you'd do</li>
+      <li>Help writing your prayers, and a daily thought written for you</li>
+    </ul>
+    <div class="plans" role="radiogroup" id="plans"></div>
+    <button class="btn" id="go">Continue</button>
+    <p class="fine">Renews automatically until you cancel. Cancel any time from the app. Payment is handled securely by Stripe, and Apple Pay works here.<br>
+      <a href="../terms.html">Terms</a> · <a href="../privacy.html">Privacy</a></p>
+  </section>
+
+  <p class="msg" id="oops" hidden>Something went wrong on our side. Please try again in a minute.</p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var t = q.get("t") || "";
+  var brand = q.get("brand") === "selah" ? "selah" : "summit";
+  var NAME = brand === "selah" ? "SELAH" : "SUMMIT";
+  var cfg = window.PLUS_CONFIG;
+  document.body.className = brand; document.documentElement.className = brand;
+  document.title = NAME + " Plus";
+  document.getElementById("word").textContent = NAME;
+  document.getElementById("title").textContent = NAME + " Plus";
+  ["back1", "back2"].forEach(function (id) { document.getElementById(id).href = cfg.appLink; });
+
+  var $ = function (id) { return document.getElementById(id); };
+  function show(id) { ["loading", "expired", "already", "offer", "oops"].forEach(function (s) { $(s).hidden = s !== id; }); }
+  function call(body) {
+    return fetch(cfg.checkoutFn, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ t: t }, body)) })
+      .then(function (r) { return r.json().then(function (j) { j._status = r.status; return j; }); });
+  }
+  function money(cents) { return "$" + (cents / 100).toFixed(2).replace(/\.00$/, ""); }
+
+  var chosen = "monthly";
+  function render(plans) {
+    var m = plans.filter(function (p) { return p.plan === "monthly"; })[0];
+    var box = $("plans");
+    box.innerHTML = "";
+    plans.forEach(function (p) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "plan"; b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(p.plan === chosen));
+      var save = "";
+      if (p.plan === "yearly" && m) {
+        var pct = Math.round(100 - (p.amount / (m.amount * 12)) * 100);
+        if (pct > 0) save = '<span class="note">Save ' + pct + '%</span>';
+      }
+      b.innerHTML = '<span class="dot"></span><span class="name">' + (p.plan === "yearly" ? "Yearly" : "Monthly") + '</span>' +
+        '<span class="price">' + money(p.amount) + (p.interval === "year" ? " / year" : " / month") + save + "</span>";
+      b.onclick = function () { chosen = p.plan; render(plans); };
+      box.appendChild(b);
+    });
+  }
+
+  if (!/^[0-9a-f]{48}$/.test(t)) return show("expired");
+  call({}).then(function (j) {
+    if (j._status === 410 || j._status === 400) return show("expired");
+    if (!j.plans) return show("oops");
+    if (j.paid) return show("already");
+    if (!j.plans.length) return show("oops");
+    if (!j.plans.some(function (p) { return p.plan === chosen; })) chosen = j.plans[0].plan;
+    render(j.plans); show("offer");
+  }).catch(function () { show("oops"); });
+
+  function go(body, btn) {
+    btn.disabled = true; var label = btn.textContent; btn.textContent = "Opening…";
+    call(body).then(function (j) {
+      if (j.url) { location.href = j.url; return; }
+      btn.disabled = false; btn.textContent = label;
+      if (j._status === 410) show("expired"); else if (j._status === 409) show("already"); else show("oops");
+    }).catch(function () { btn.disabled = false; btn.textContent = label; show("oops"); });
+  }
+  $("go").onclick = function () { go({ plan: chosen }, this); };
+  $("manage").onclick = function () { go({ action: "manage" }, this); };
+  // Coming Back from Stripe with the Back arrow: Safari may show the old page from memory; reload it fresh.
+  window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
+})();
+</script>
+</body>
+</html>
