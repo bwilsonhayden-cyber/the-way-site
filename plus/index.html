@@ -38,6 +38,7 @@
     </ul>
     <div class="plans" role="radiogroup" id="plans"></div>
     <button class="btn" id="go">Continue</button>
+    <a class="btn ghost" id="back3" href="theway://">Not now, back to the app</a>
     <p class="fine">Renews automatically until you cancel. Cancel any time from the app. Payment is handled securely by Stripe, and Apple Pay works here.<br>
       <a href="../terms.html">Terms</a> · <a href="../privacy.html">Privacy</a></p>
   </section>
@@ -46,6 +47,7 @@
 </main>
 <script>
 (function () {
+  var $0 = function (id) { return document.getElementById(id); };
   var q = new URLSearchParams(location.search);
   var t = q.get("t") || "";
   var brand = q.get("brand") === "selah" ? "selah" : "summit";
@@ -55,7 +57,9 @@
   document.title = NAME + " Plus";
   document.getElementById("word").textContent = NAME;
   document.getElementById("title").textContent = NAME + " Plus";
-  ["back1", "back2"].forEach(function (id) { document.getElementById(id).href = cfg.appLink; });
+  ["back1", "back2", "back3"].forEach(function (id) { document.getElementById(id).href = cfg.appLink; });
+  $0("back3").textContent = "Not now, back to " + NAME;
+  ["back1", "back2"].forEach(function (id) { $0(id).textContent = "Back to " + NAME; });
 
   var $ = function (id) { return document.getElementById(id); };
   function show(id) { ["loading", "expired", "already", "offer", "oops"].forEach(function (s) { $(s).hidden = s !== id; }); }
