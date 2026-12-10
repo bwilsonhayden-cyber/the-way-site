@@ -9,10 +9,14 @@ body.summit::before { content: ""; position: absolute; inset: 0 0 auto 0; height
   background: linear-gradient(180deg, rgba(18,17,16,.3) 0%, rgba(18,17,16,.75) 55%, #121110 100%), url(../early-access/assets/hero.jpg) center 30% / cover no-repeat; }
 body { position: relative; isolation: isolate; }
 body.summit { --accent: #C9A45C; --card: rgba(255,248,236,.06); --line: rgba(201,164,92,.35); --btn-bg: linear-gradient(135deg, #D9B46E, #B08A44); --btn-text: #1A1714; --muted: rgba(244,237,226,.72); }
-/* SELAH: dusk blossom, blush and plum */
-html.selah { background: #E9BFA6; }
-body.selah { color: #3A2420; background: linear-gradient(180deg, #DCD3E4 0%, #F3DCCB 35%, #F7D9BE 65%, #E9BFA6 100%); }
-body.selah { --accent: #7A3E5A; --card: rgba(255,250,246,.6); --line: rgba(122,62,90,.3); --btn-bg: linear-gradient(135deg, #8E4B6B, #6A3350); --btn-text: #FFF6F0; --muted: rgba(58,36,32,.72); }
+/* SELAH: blossom sunrise photo fading into blush ivory; app's SELAH colors (Blake picked look A, Dec 10) */
+html.selah { background: #FAF1EE; }
+body.selah { color: #3E2328; background: #FAF1EE; }
+body.selah::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 420px; z-index: -1;
+  background: linear-gradient(180deg, rgba(250,241,238,0) 35%, #FAF1EE 100%), url(../early-access/assets/selah-hero.jpg) center 70% / cover no-repeat; }
+body.selah { --accent: #A0606E; --card: #FFF9F7; --line: #EEDAD6; --btn-bg: #A0606E; --btn-text: #FFFFFF; --muted: #6E5459; }
+body.selah .mark { visibility: hidden; height: 150px; }   /* the mountain mark is SUMMIT's; the photo takes its place */
+body.selah .word { color: #86475A; }
 .wrap { max-width: 460px; margin: 0 auto; padding: calc(40px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom)); text-align: center; }
 .mark { width: 64px; display: block; margin: 0 auto 12px; }
 .word { font: 600 15px/1 "Cormorant", Georgia, serif; letter-spacing: .3em; margin-right: -.3em; color: var(--accent); }
