@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121110">
+<meta name="robots" content="noindex">
+<title>Shared with you | SUMMIT &amp; SELAH</title>
+<meta name="description" content="A friend shared this with you from SUMMIT or SELAH. Get the app and connect with them.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A friend shared this with you">
+<meta property="og:site_name" content="SUMMIT &amp; SELAH">
+<meta property="og:description" content="Daily Scripture, prayer and a Coach you can talk to. Tap to get the app.">
+<meta property="og:image" content="https://bwilsonhayden-cyber.github.io/the-way-site/early-access/assets/og-summit-selah.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../early-access/assets/mark.png">
+<!-- Share landing (Dec 2026). Every verse picture or Anthem song a man shares from the app carries this link:
+     ?f=<his friend code>&b=summit|selah. The friend gets the app, then taps Connect to become his friend in the app.
+     When the app is on the App Store, change GET below to the App Store link (one place). -->
+<style>
+@font-face { font-family: "Cormorant"; src: url(../early-access/assets/cormorant.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { min-height: 100svh; background: #121110 center/cover no-repeat; color: #EDE6DA;
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  display: flex; align-items: flex-end; justify-content: center; padding: 28px 22px 40px; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0; background: linear-gradient(180deg, rgba(18,17,16,.25) 0%, rgba(18,17,16,.7) 45%, #121110 75%); }
+main { position: relative; width: 100%; max-width: 420px; text-align: center; }
+.mark { width: 74px; height: auto; display: block; margin: 0 auto 10px; opacity: .95; }
+.brand { font-family: Cormorant, Georgia, serif; font-weight: 600; letter-spacing: 8px; font-size: 20px; color: var(--accent); margin-bottom: 18px; }
+h1 { font-family: Cormorant, Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.1; margin: 0 0 12px; }
+p { color: #B3AA9C; margin: 0 0 26px; }
+.btn { display: block; text-decoration: none; border-radius: 999px; padding: 17px 20px; font-weight: 700; font-size: 18px; margin-bottom: 12px; }
+.primary { background: var(--accent); color: #121110; }
+.outline { border: 1px solid #4A443D; color: #EDE6DA; font-weight: 500; background: rgba(18,17,16,.4); }
+.small { font-size: 14px; color: #8A8276; margin: 16px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <img class="mark" id="mark" src="../early-access/assets/mark.png" alt="">
+  <div class="brand" id="brand">SUMMIT</div>
+  <h1>A friend shared this with you</h1>
+  <p id="what">A short daily Teaching, Scripture, prayer, and a Coach you can talk to. Made for men. On iPhone.</p>
+  <a class="btn primary" id="get" href="../early-access/summit/">Get SUMMIT</a>
+  <a class="btn outline" id="connect" href="theway://friends">Connect with your friend</a>
+  <p class="small" id="how">Get the app and sign in, then come back here and tap Connect.</p>
+</main>
+<script>
+  var q = new URLSearchParams(location.search);
+  var selah = (q.get("b") || "").toLowerCase() === "selah";
+  var f = (q.get("f") || "").replace(/[^a-z0-9]/gi, "").toUpperCase().slice(0, 8);
+  var GET = selah ? "../early-access/selah/" : "../early-access/summit/";
+  document.documentElement.style.setProperty("--accent", selah ? "#F3C9D1" : "#D4B483");
+  document.body.style.backgroundImage = "url(../early-access/assets/" + (selah ? "selah-hero.jpg" : "summit.jpg") + ")";
+  document.getElementById("brand").textContent = selah ? "SELAH" : "SUMMIT";
+  document.getElementById("get").textContent = selah ? "Get SELAH" : "Get SUMMIT";
+  document.getElementById("get").href = GET;
+  if (selah) document.getElementById("mark").style.display = "none";
+  if (selah) document.getElementById("what").textContent = "A quiet daily Moment with God, Scripture, prayer, and a Coach you can talk to. Made for women. On iPhone.";
+  if (f) {
+    document.getElementById("connect").href = "theway://friends?code=" + encodeURIComponent(f);
+  } else {
+    document.getElementById("connect").style.display = "none";
+    document.getElementById("how").style.display = "none";
+  }
+</script>
+</body>
+</html>
