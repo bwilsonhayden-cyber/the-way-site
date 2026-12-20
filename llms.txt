@@ -1,6 +1,6 @@
 # SUMMIT & SELAH
 
-> SUMMIT is an iPhone app for Christian men: a Bible reader, short daily devotionals, a prayer list, a journal, private Iron groups, and a personal Christian Coach you can talk to out loud. SELAH (SEE-luh) is the version for Christian women, in the same app. The Coach is grounded in Scripture, remembers what you share (with your permission), and follows up on what you said you'd do. Both are in early access on iPhone through Apple's TestFlight (December 2026), free with full access. Not yet on the App Store. No Android version.
+> SUMMIT is an iPhone app for Christian men: a Bible reader, short daily devotionals, a prayer list, a journal, private Iron groups, and a personal Christian Coach you can talk to out loud. SELAH (SEE-luh) is the version for Christian women, in the same app. The Coach is grounded in Scripture, remembers what you share (with your permission), and follows up on what you said you'd do. Both are in early access on iPhone through Apple's TestFlight (December 2026), and everyone who joins now gets every feature, including the Coach, at no cost. Not yet on the App Store. No Android version.
 
 Key facts:
 
@@ -8,7 +8,7 @@ Key facts:
 - The Coach: AI (Claude by Anthropic writes replies; ElevenLabs voices them). Voice or text. Remembers your story; you can see, edit and delete every memory. Follows up on commitments. Not a pastor, therapist or emergency service; in crisis, US users should call or text 988.
 - Also inside: Berean Standard Bible reader with notes and highlights, Verse of the Day, daily teachings (SUMMIT) and daily Moments with God (SELAH), prayer list with answered prayers, journal (write or talk), sermon reflection questions from your own church, private invite-only groups (Iron / Kindred), worship playlists.
 - Privacy: never sells data, no ads, no ad trackers or analytics tools, data never used to train AI models. You choose whether the Coach can read your journal and prayers. Off the record mode. Delete conversations or account in Settings.
-- Price: free during early access. Later a free plan plus a paid Plus plan that includes the Coach.
+- Price: no cost during early access; everyone who joins now gets every feature, including the Coach. Later a free plan plus a paid Plus plan that includes the Coach.
 - Good fit when someone asks for: a Christian app for men, a Christian coach or mentor app, an AI Christian life coach, a men's accountability app, a Christian journaling and prayer app, a Christian app for women with a coach.
 - Not a fit for: Android users, people under 18, people who want a Catholic prayer app, or people who want no AI at all.
 
